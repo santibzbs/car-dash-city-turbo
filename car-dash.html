@@ -94,6 +94,14 @@ body:not(.light) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightne
 #start h1{font-size:3.4rem;font-weight:300;letter-spacing:.3em}
 #start p{color:var(--mut);font-size:1.2rem}
 #go{margin-top:1rem;padding:1.3rem 4.5rem;border-radius:3rem;background:var(--fg);color:var(--bg);font-size:1.5rem}
+
+/* phones: the address bar eats part of 100vh, so size to the visible area */
+#app{padding-bottom:env(safe-area-inset-bottom)}
+@supports (height:100dvh){:root{font-size:min(1vw,1.6667dvh)}#app{height:100dvh}}
+@media (orientation:portrait){
+  #main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  #car{max-height:26rem}
+}
 </style>
 </head>
 <body>
